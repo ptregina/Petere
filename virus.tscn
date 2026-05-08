@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cymul1s8husav"]
+
+[ext_resource type="Script" uid="uid://cocgnyqtrxuhx" path="res://scripts/virus.gd" id="1_8wh0f"]
+[ext_resource type="Texture2D" uid="uid://be6pnycqghbvw" path="res://art/Green_Virus.png" id="2_0kg14"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8wh0f"]
+radius = 52.153618
+
+[node name="Virus" type="Area2D" unique_id=1023359233]
+script = ExtResource("1_8wh0f")
+speed = 150.0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=741919066]
+collision_layer = 2
+script = ExtResource("1_8wh0f")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1476474643]
+position = Vector2(0, 1.9073486e-06)
+scale = Vector2(1.7025, 1.8875002)
+texture = ExtResource("2_0kg14")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=339617565]
+shape = SubResource("CircleShape2D_8wh0f")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="Area2D" unique_id=679756201]
+position = Vector2(-3, -8)
+rect = Rect2(-13, -10, 38, 29)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

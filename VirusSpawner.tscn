@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://47cufqs2b2y"]
+
+[ext_resource type="Script" uid="uid://c1twlbiha1ou3" path="res://scripts/VirusSpawner.gd" id="1_hwhy0"]
+[ext_resource type="PackedScene" uid="uid://cymul1s8husav" path="res://scenes/virus.tscn" id="2_qumtr"]
+
+[node name="VirusSpawner" type="Node2D" unique_id=539744219]
+script = ExtResource("1_hwhy0")
+virus_scene = ExtResource("2_qumtr")
+spawn_interval = 0.8

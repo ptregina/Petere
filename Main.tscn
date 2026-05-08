@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://mqmll0wd26pp"]
+
+[ext_resource type="Script" uid="uid://fwrerrlsx472" path="res://scripts/Main.gd" id="1_0bbpv"]
+[ext_resource type="PackedScene" uid="uid://47cufqs2b2y" path="res://scenes/VirusSpawner.tscn" id="1_elqb8"]
+[ext_resource type="PackedScene" uid="uid://btapwr8pdcgxe" path="res://scenes/Player.tscn" id="2_rvslj"]
+[ext_resource type="Script" uid="uid://cbbp4xv5le4es" path="res://scripts/Score.gd" id="4_rarhs"]
+
+[node name="Main" type="Node2D" unique_id=647970887]
+script = ExtResource("1_0bbpv")
+
+[node name="VirusSpawner" parent="." unique_id=539744219 instance=ExtResource("1_elqb8")]
+spawn_interval = 0.7
+spawn_speed_range = Vector2(200, 200)
+
+[node name="VirusSpawner2" parent="." unique_id=163851890 instance=ExtResource("1_elqb8")]
+spawn_interval = 0.7
+spawn_speed_range = Vector2(200, 200)
+
+[node name="Player" parent="." unique_id=1228660422 groups=["player"] instance=ExtResource("2_rvslj")]
+position = Vector2(550, 300)
+
+[node name="UI" type="Control" parent="." unique_id=1332274395]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GameOverUI" type="Control" parent="UI" unique_id=89526119]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GameOverLabel" type="Label" parent="UI/GameOverUI" unique_id=1353923583 groups=["game_over_label"]]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1112.0
+offset_bottom = 608.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8862745, 0.38039216, 0.62352943, 1)
+theme_override_font_sizes/font_size = 100
+text = "GAME OVER!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=1921520349]
+layout_mode = 0
+offset_left = 996.0
+offset_top = 19.0
+offset_right = 1108.0
+offset_bottom = 93.0
+theme_override_colors/font_color = Color(1, 0.77254903, 0.827451, 1)
+theme_override_font_sizes/font_size = 32
+text = "Time: 0"
+script = ExtResource("4_rarhs")
